@@ -1,6 +1,9 @@
 import { RecommendedPHPVersion } from '@wp-playground/common';
 import { loadNodeRuntime } from '..';
 import { PHP, PHPProcessManager } from '@php-wasm/universal';
+import { createNodeFsMountHandler } from '@php-wasm/node';
+import { joinPaths } from '@php-wasm/util';
+import { unlinkSync, symlinkSync } from 'fs';
 
 describe('PHPProcessManager', () => {
 	it('should return the primary PHP instance', async () => {
@@ -117,5 +120,46 @@ describe('PHPProcessManager', () => {
 				'Requested spawning a primary PHP instance'
 			);
 		}
+	});
+
+	// TODO: Is there a better place for this test?
+	it('should be able to follow symlinks in both primary and secondary PHP instances', async () => {
+		const mgr = new PHPProcessManager({
+			phpFactory: async () =>
+				new PHP(
+					await loadNodeRuntime(RecommendedPHPVersion, {
+						followSymlinks: true,
+					})
+				),
+			maxPhpInstances: 5,
+		});
+
+		const php1 = await mgr.acquirePHPInstance({ considerPrimary: true });
+		const realPluginPath = joinPaths(import.meta.dirname, 'data', 'plugin');
+		const symlinkPath = joinPaths(
+			import.meta.dirname,
+			'data',
+			'plugin-symlink'
+		);
+
+		try {
+			unlinkSync(symlinkPath);
+		} catch (e) {
+			console.error(e);
+		}
+		symlinkSync(realPluginPath, symlinkPath);
+		php1.php.mount(
+			'/plugin-symlink',
+			createNodeFsMountHandler(symlinkPath)
+		);
+		const expectedText = await php1.php.readFileAsText(
+			'/plugin-symlink/sample-plugin.php'
+		);
+
+		const php2 = await mgr.acquirePHPInstance();
+		const actualText = await php2.php.readFileAsText(
+			'/plugin-symlink/sample-plugin.php'
+		);
+		expect(actualText).toEqual(expectedText);
 	});
 });

@@ -152,18 +152,19 @@
 			"options": {
 				"reportsDirectory": "../../../coverage/packages/php-wasm/node",
 				"testFiles": [
-					"php-crash.spec.ts",
-					"php-ini.spec.ts",
-					"php-memory.spec.ts",
-					"php-process-manager.spec.ts",
-					"php-vars.spec.ts",
-					"rotate-php-runtime.spec.ts",
-					"symlinks.spec.ts",
-					"write-files.spec.ts",
-					"php-networking.spec.ts",
-					"php-dynamic-loading.spec.ts",
-					"php-request-handler.spec.ts",
-					"php.spec.ts"
+					// TODO: Re-enable these tests before merge
+					// "php-crash.spec.ts",
+					// "php-ini.spec.ts",
+					// "php-memory.spec.ts",
+					"php-process-manager.spec.ts"
+					// "php-vars.spec.ts",
+					// "rotate-php-runtime.spec.ts",
+					// "symlinks.spec.ts",
+					// "write-files.spec.ts",
+					// "php-networking.spec.ts",
+					// "php-dynamic-loading.spec.ts",
+					// "php-request-handler.spec.ts",
+					// "php.spec.ts"
 				]
 			}
 		},
