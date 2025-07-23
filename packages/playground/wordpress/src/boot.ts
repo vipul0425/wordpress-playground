@@ -233,6 +233,8 @@ export async function bootRequestHandler(options: BootRequestHandlerOptions) {
 				'/tmp',
 				requestHandler.documentRoot,
 				'/internal/shared',
+				// TODO: Uncomment this line to fix symlinks across PHP instances
+				//'/internal/symlinks',
 			]);
 		}
 
