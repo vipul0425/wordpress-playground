@@ -1,7 +1,6 @@
 import { RecommendedPHPVersion } from '@wp-playground/common';
-import { loadNodeRuntime } from '..';
+import { loadNodeRuntime, createNodeFsMountHandler } from '..';
 import { PHP, PHPProcessManager } from '@php-wasm/universal';
-import { createNodeFsMountHandler } from '@php-wasm/node';
 import { joinPaths } from '@php-wasm/util';
 import { unlinkSync, symlinkSync } from 'fs';
 
